@@ -92,7 +92,7 @@ plotWBstats <- function(inpMat, plot = c(1,2,3,4), show.manno = FALSE, no.legend
     colDat <- colDat[seq_along(studyname)]
     names(colDat) <- studyname
     
-    grpByDataset <- sapply(seq_along(studyname), function(x) return(rep(studyname[x], ncol(inpMat[[x]]))), USE.NAMES = FALSE) %>% do.call(c,.)
+    grpByDataset <- lapply(seq_along(studyname), function(x) return(rep(studyname[x], ncol(inpMat[[x]])))) %>% do.call(c,.)
     grpByDataset <- factor(grpByDataset, levels = unique(grpByDataset))
     listDataset  = list(); for(iD in unique(grpByDataset)){listDataset[[iD]] = which(grpByDataset == iD)}
     

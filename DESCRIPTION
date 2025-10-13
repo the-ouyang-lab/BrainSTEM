@@ -1,7 +1,7 @@
 Package: BrainSTEM
 Type: Package
 Title: Brain Single-cell Two tiEr Mapping
-Version: 0.2.0
+Version: 1.0.0
 Author: Lisheng Xu, John F. Ouyang
 Maintainer: John F. Ouyang <john.ouyang@duke-nus.edu.sg>
 Description: R Package for accessing the transcriptional fidelity of midbrain cultures via scRNA-seq
@@ -9,6 +9,7 @@ License: GPL-3
 Depends: 
   Seurat     (>= 5.0.0),
   data.table (>= 1.15.4),
+  httr       (>= 1.4.7),
   dplyr      (>= 1.1.4),
   Matrix     (>= 1.7-0),
   ranger     (>= 0.16.0),

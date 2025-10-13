@@ -7,21 +7,27 @@ onto the fetal whole brain atlas to assess the brain region specificity of the
 various neural populations. Following this, midbrain-specific cells are further 
 projected onto a more intricately annotated midbrain subatlas. 
 
-Here is some example code to run BrainSTEM on the La Manno 2016 in vivo midbrain 
+Here are some example codes to run BrainSTEM on the La Manno 2016 in vivo midbrain 
 and our in-house midbrain differentiation dataset: 
 
 ``` r
+# Download ref objects
+downloadWBref("path-to-save-the-whole-brain-atlas.rds")
+downloadMBref("path-to-save-the-midbrain-subatlas.rds")
+
+# Alternatively, the users can download required files by visiting the zenodo repository https://zenodo.org/records/17291276
+
 # Read in ref and query seurat objects
-seuRefWB <- readRDS("path-to-whole-brain-atlas.rds")
-seuRefMB <- readRDS("path-to-midbrain-subatlas.rds")
+seuRefWB <- readRDS("path-to-save-the-whole-brain-atlas.rds")
+seuRefMB <- readRDS("path-to-save-the-midbrain-subatlas.rds")
 
 
 # Run BrainSTEM on La Manno 2016
 seuQueryManno <- readRDS("manno.rds")
-seuQueryManno <- mapToWB(seuQueryManno)
-seuQueryManno <- mapToMB(seuQueryManno, min.nCell = 0)
-seuQueryMannoWBstats <- getWBstats(seuQueryManno, group.by = "timepoint")
-seuQueryMannoMBstats <- getMBstats(seuQueryManno, group.by = "timepoint")
+seuQueryManno <- mapToWB(seuWBRef = seuRefWB, seuQuery = seuQueryManno)
+seuQueryManno <- mapToMB(seuMBRef = seuRefMB, seuQuery = seuQueryManno, min.nCell = 0)
+seuQueryMannoWBstats <- getWBstats(seuQueryManno, group.by = "group")
+seuQueryMannoMBstats <- getMBstats(seuQueryManno, group.by = "group")
 plotWBstats(seuQueryMannoWBstats)
 plotMBstats(seuQueryMannoMBstats)
 
@@ -36,12 +42,23 @@ dev.off()
 
 # Run BrainSTEM on in-house midbrain differentiation dataset
 seuQueryToh <- readRDS("toh.inhouse.rds")
-seuQueryToh <- mapToWB(seuQueryToh)
-seuQueryToh <- mapToMB(seuQueryToh)
-seuQueryTohWBstats <- getWBstats(seuQueryToh, group.by = "timepoint")
-seuQueryTohMBstats <- getMBstats(seuQueryToh, group.by = "timepoint")
+seuQueryToh <- mapToWB(seuWBRef = seuRefWB, seuQuery = seuQueryToh)
+seuQueryToh <- mapToMB(seuMBRef = seuRefMB, seuQuery = seuQueryToh)
+seuQueryTohWBstats <- getWBstats(seuQueryToh, group.by = "group")
+seuQueryTohMBstats <- getMBstats(seuQueryToh, group.by = "group")
 plotWBstat(seuQueryTohWBstats)
 plotMBstat(seuQueryTohMBstats)
 ```
 
+
+To allow a convenient use of BrainSTEM, we provide downsampled atlases 
+which contain 10% of the cells in the full whole brain/midbrain atlases. Internal benchmark 
+shows that BrainSTEM using the downsampled atlases can recover 96.5%-100% celltype prediction 
+in the first-tier projection and 88.7%-99.3% celltype prediction as compared to 
+BrainSTEM using the full atlases. The downsampled atlases can be downloaded by:
+
+```R
+downloadWBref("path-to-whole-brain-atlas.rds", mini = TRUE)
+downloadMBref("path-to-midbrain-subatlas.rds", mini = TRUE)
+```
 
