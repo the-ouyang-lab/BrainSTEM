@@ -1,0 +1,15 @@
+# Large reference atlas files (downloaded from Zenodo, not versioned)
+refs/
+
+# Verification outputs
+verify_output/
+
+# R package build artefacts
+*.tar.gz
+*.Rcheck/
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store

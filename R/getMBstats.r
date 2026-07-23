@@ -75,8 +75,10 @@ getMBstats <- function(seu, group.by){
   inpFC$celltype = factor(inpFC$celltype, levels = levels(seu$predicted.MB.celltype))
   
   markers <- fread(system.file("extdata", "celltypeMarkers.csv", package = "BrainSTEM"))
+  # Keep only the two columns GSEA TERM2GENE requires (term, gene).
+  # Older versions of the CSV had 2 cols; newer versions include V1 and avg_log2FC.
+  markers <- markers[, c("cluster", "gene")]
   markers$cluster <- factor(markers$cluster, levels = unique(markers$cluster))
-  markers$V1 <- NULL
   oup6 <- matrix(nrow = uniqueN(markers$cluster), ncol = ncol(oup1))
   rownames(oup6) <- levels(markers$cluster)
   colnames(oup6) <- colnames(oup1)

@@ -100,8 +100,10 @@ mapToWB <- function(seuWBRef, seuQuery, returnAnchor = FALSE){
 
 
 
-  tmpMeta.nn[["predicted.reg.celltype"]] <- tmpMeta.nn[["predicted.celltype"]]
-  tmpMeta.nn[["predicted.reg.celltype.major"]] <- "nonNeural"
+  if (nrow(tmpMeta.nn) > 0) {
+    tmpMeta.nn[["predicted.reg.celltype"]] <- tmpMeta.nn[["predicted.celltype"]]
+    tmpMeta.nn[["predicted.reg.celltype.major"]] <- "nonNeural"
+  }
 
   tmpMeta <- rbind(tmpMeta.n,tmpMeta.nn)
   tmpMeta[tmpMeta[["is.assigned"]] == "unassigned", "predicted.reg.celltype"] <- "unassigned"
